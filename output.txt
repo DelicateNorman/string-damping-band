@@ -9,3 +9,14 @@ isolated cubics 3297 smallest test value [3.7948363292530 +/- 1.66e-15] at (1, 0
 83 25 26 2988 [3.53457631638 +/- 9.26e-13]
 19 negative controls rejected
 oblique slab accepted in general mode and rejected by product-basis check
+cylinder 3.794936 ((5, 2), -1, 8, 7)
+planar 3.79483632 (366, 3297)
+cylinder 3.79488073357 ((5, 2), -1, 10, 9)
+planar 3.79488073355 (366, 3297)
+10 cylinder controls rejected
+obstruction level 3.81 tail T 616 exterior cubics [9419, 9373]
+excluded midpoints 4 critical determinant at most 62457/62500
+10 obstruction controls rejected
+smallest scale ((5, 2), -1, 2, 1)
+covered True 9035
+covered False 71483

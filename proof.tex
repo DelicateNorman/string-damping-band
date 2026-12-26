@@ -39,12 +39,12 @@ A taut string carries two equally strong viscous point dampers. Optimize the slo
 
 We compare unrestricted placement with the rule that the first common node index $Q$ satisfies $N<Q\le3N/2$. Write the optimal slowest rates as $D_N$ and $D_N^{\rm grid}$. In the ideal nondimensional model below we obtain
 \[
- 3.7948 < C_{\rm grid}:=\lim_{N\to\infty}\sqrt N D_N^{\rm grid}
+ 3.79488 < C_{\rm grid}:=\lim_{N\to\infty}\sqrt N D_N^{\rm grid}
  \ \le\ C_{\rm all}:=\lim_{N\to\infty}\sqrt N D_N
  \ \le\ \frac{\pi\sqrt6}{\varphi^{5/4}}<4.21688,
  \qquad \varphi=\frac{1+\sqrt5}2 .
 \]
-Our open question is whether $C_{\rm grid}=C_{\rm all}$. Every fixed upper ratio between one and two gives the same grid constant. Section 2 gives two variational formulas. Only the unrestricted one allows an extra coordinate for resonance timing.
+Our open question is whether $C_{\rm grid}=C_{\rm all}$. Every fixed upper ratio between one and two gives the same grid constant. Section 2 gives two variational formulas. Sections 14--19 apply the cylinder theorem and isolate the residual nonconvex problem.
 \begin{center}
 \includegraphics[width=.98\linewidth]{flow.png}
 \end{center}
@@ -332,4 +332,161 @@ We have not located the question comparing these two design rules or its answer 
 The public archive includes a verifier for rational, determinant-one three-dimensional trial lattices and a separate planar benchmark. A single slab candidate cannot disprove equality unless accompanied by a smaller rigorous upper bound on the entire planar class. No enumeration of all candidate lattices is asserted. The universal upper bound and both limit arguments need mathematical review.
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers. OpenAI Codex (gpt-6.3-astra high) assisted with the research, derivation, software, checks, visualization and manuscript. See the archive for the reproducibility record and licenses.
+\page{14 \quad The remaining critical determinant problem}
+This revision addresses the cylinder theorem raised in the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8965\#issuecomment-8102017506}{review}.
+For a bounded open neighborhood $B$ of zero write $\Delta(B)$ for the infimum covolume of a full lattice missing $B$ except for zero. It is positive by the contained ball and finite by boundedness. It is attained by lattice compactness, since a bounded-covolume minimizing sequence has shortest length bounded below and avoidance of an open set persists in the limit.
+
+For each length triple $\ell$ and $0<t<p(\ell)$ set
+\[
+ B=\{r:g_{\ell,1}(r)<t\},\qquad
+ d_2=\Delta(B),\qquad d_3=\Delta(B\times(-1,1)).
+\]
+These sets are bounded by Section 8. The Section 2 formulas become
+\[
+ C_{\rm grid}=\sup_{\ell,t}t/\sqrt{d_2},\qquad
+ C_{\rm all}=\sup_{\ell,t}t/\sqrt{d_3}.
+\]
+Indeed $A g_{\ell,A}(r)=g_{\ell,1}(Ar)$. Scaling the two horizontal coordinates of a unit lattice by $A$ multiplies covolume by $A^2$. A score $V$ thus gives $d_i\le A^2$ for $0<t<AV$, and conversely rescaling a critical lattice with $A=\sqrt{d_i}$ gives score at least $t/A$. Approaching the cap from below includes scores limited by the proper blocks.
+
+\subt{The convex part is classical}
+For any bounded convex open origin-symmetric domain $K$ in the plane, Chalk and Rogers give $\Delta(K\times(-1,1))=\Delta(K)$. See J.~H.~H.~Chalk and C.~A.~Rogers, \emph{The critical determinant of a convex cylinder}, J.~London Math.~Soc.~23 (1948), 178--187, with corrigendum 24 (1949), 240. We use the open-cylinder formulation of Kleinbock and Rao, \href{https://arxiv.org/abs/2107.10298v2}{arXiv:2107.10298v2}, Eqs.~(3.1)--(3.2) and Section 3. Thus
+\[
+ d_0:=\sup_{K\subseteq B}\Delta(K)\le d_3\le d_2
+\]
+where $K$ ranges over these convex domains. The second inequality uses product lattices. In particular every convex $B$ is settled.
+
+\textbf{Equivalent remaining question.} For every $(\ell,t)$ with $d_0<(t/C_{\rm grid})^2$, must $d_3\ge(t/C_{\rm grid})^2$? This asks only for the global comparison. Equality $d_3=d_2$ at every design would be stronger than necessary.
+\page{15 \quad A convex subset with known determinant}
+At fixed $\ell,A$ write $S_c=\{(u,v):g_{\ell,A}(u,v)<c\}$. The following change of coordinates preserves area, for $a>0$:
+\[
+ u=aX+Y/(2a),\qquad v=-aX+Y/(2a).
+\]
+For $0<b<1/5$ use the convex symmetric domain
+\[
+ K_b=\{(X,Y): |X|<1,\ |Y|<f(X)\},\qquad
+ f(X)=1+b(1/4-X^2).
+\]
+Its critical determinant is exactly one. First, $(1,0), (1/2,1)$ generate an admissible area-one lattice. Indeed at height zero the shortest nonzero horizontal length is one, at heights $\pm1$ the nearest horizontal coordinates are $\pm1/2$, and higher rows miss the body.
+
+Conversely, the planar contact theorem (Kleinbock and Rao, Theorem 3.6, citing Cassels, \emph{An Introduction to the Geometry of Numbers}, V.8.3) gives boundary vectors $P=Q-R$ of a critical lattice with each pair a basis. At least one lies on $|X|=1$. Otherwise their absolute heights are between $1-3b/4$ and $1+b/4$. A difference of two such signed heights has magnitude either at most $b$ or at least $2(1-3b/4)$, both impossible.
+
+By permuting and changing signs, take $P$ on the right side. If two contacts lie on sides, the third has horizontal coordinate zero and the absolute determinant is $1+b/4$. Otherwise $Q,R$ have the same height sign since their difference lies on the side. After reflection their heights are positive and their horizontal coordinates are $X,X-1$, $0\le X\le1$. Thus the absolute determinant is
+\[
+ X f(X-1)+(1-X)f(X)=1+b(X-1/2)^2\ge1.
+\]
+This proves the claim, including contacts at corners.
+
+\subt{How to use the subset}
+If the image of the \emph{closure} of $K_b$ lies in $S_c$, then a slightly enlarged copy still lies there by compactness. Its determinant exceeds one, so the cylinder theorem excludes every unit-covolume slab design at that level, for these fixed lengths and strength. The closure condition avoids confusing contact on the boundary of an open set with a strict exclusion.
+\page{16 \quad Certifying the near-optimal candidate}
+For $x=z$ and $y=1-2x$ we obtain the following bounds at two fixed designs. Each lower bound is attained strictly by the planar basis in Section 15, and each upper bound applies strictly to all unit slab lattices. All input decimals are exact.
+\[
+\begin{array}{c|cc}
+ &\text{original}&\text{retuned}\\ \hline
+ x&.33865&.338653542307368\\
+ A&.29601&.296008107540051\\
+ a&.65662&.656621836580651\\
+ b&.1584&.158421684\\ \hline
+ \text{lower}&3.79483632&3.79488073355\\
+ \text{upper}&3.794936&3.79488073357
+\end{array}
+\]
+The retuning balances four small eigenvalue real parts near $(X,Y)=(1,0), (1/2,1),(5/2,1),(7/2,1)$. The lower tests use Section 8 with $T=366$ and 3297 offsets each. The narrow second interval bounds a fixed design only.
+
+\subt{Upper tests by a polynomial}
+Subtract the common imaginary offset $\mathrm{i}\pi Y/(2ax)$ and real threshold $c$ from the matrix of Section 2. Put
+\[
+ P=1/(Ax)-c,\quad Q=2/(Ay)-c,\quad D=1/(A^2xy),\quad
+ h=(\pi a X/x)^2,\quad j=\pi Y(1/(2x)+1/y)/a .
+\]
+With another shift $-\mathrm{i} w$, the determinant is
+\[
+ R(w)+\mathrm{i} I(w)=((P-\mathrm{i} w)^2+h)(Q-\mathrm{i}(w+j))-2D(P-\mathrm{i} w).
+\]
+The resultant $\mathcal R=\operatorname{Res}_w(R,I)$ is negative only if $g<c$. Indeed for shifted eigenvalues $\lambda_l$ before subtracting $\mathrm{i} w$ it equals
+\[
+ \prod_l\re\lambda_l\ \prod_{l<m}|\lambda_l+\bar\lambda_m|^2 .
+\]
+To see this, $R+\mathrm{i} I$ has leading coefficient $\mathrm{i}$ and roots $-\mathrm{i}\lambda_l$. Take its resultant with $R$ by evaluating $R$ at these roots as $(R-\mathrm{i} I)/2$. In the opposite order the same resultant is $\mathrm{i}^2\operatorname{Res}(R,I)$ since $R$ has degree two here. This gives the identity, also at repeated roots.
+
+The resultant is even in $j$. Substitute $X^2=r$ and $Y^2=v(1+b/4-br)^2$. On $[0,1]^2$ the resulting polynomial has bidegree $(5,2)$. Strictly negative Bernstein coefficients after subdivision certify inclusion of the closed domain. The two upper tests require 8 and 10 final rectangles.
+\page{17 \quad A design that defeats a single convex subset}
+Consider the exact rational design and level
+\[
+ (x,y,z)=(.3395,.321,.3395),\qquad A=.298,\qquad c=3.81 .
+\]
+Its proper-block cap $P$ exceeds $c$. Write $S=\{(u,v):g(u,v)\le c\}$. We claim that every convex, origin-symmetric domain $K\subset S$ has planar critical determinant
+\[
+                       \Delta(K)\le .999312<1 .
+\]
+The use of a closed level set here makes the obstruction apply to every smaller open forbidden set at this design as well.
+
+\subt{Two incompatible tests}
+Take the planar lattices with the following generators and areas.
+\[
+\begin{array}{c@{\quad}c@{\qquad}c@{\qquad}c}
+ &\text{first generator}&\text{second generator}&\text{area}\\ \hline
+ L_1&(.48,.48)&(1.28,-.80)&.9984\\
+ L_2&(.654,-.654)&(1.091,.437)&.999312
+\end{array}
+\]
+The only nonzero points of $L_1$ in $S$ are $\pm Q$ for $Q=(.48,.48)$. For $L_2$ they are $\pm V$ with $V$ in the list
+\[
+ (2.399,-.871),\quad (3.053,-1.525),\quad
+ (-.871,2.399),\quad (-1.525,3.053).
+\]
+For each of these four representatives, $g((V-Q)/2)>c$. If $K$ met both lattices away from zero it would contain $-Q$ and some listed $V$ by symmetry. Their midpoint would belong to $K$, a contradiction. Thus at least one of these lattices avoids $K$ away from zero, proving the claim.
+
+\subt{Certificate and scope}
+The files \texttt{obstruction.json} and \texttt{obstruction.py} encode each exception by its two generator coefficients. Section 8 gives the cutoff $T=616$. For generators $(a,b),(d,e)$ with absolute determinant $D$ and $U=2Tx/3$, $W=2Tz/3$, the only indices to test satisfy
+\[
+ |i|<(|e|U+|d|W)/D,\qquad |j|<(|b|U+|a|W)/D.
+\]
+After the range cutoff, signs and exceptions, 9419 and 9373 cubics remain. The Routh test certifies all exterior points and the four midpoints. Direct root isolation of the scalar cubic checks strict inclusion for the five exceptions up to sign.
+
+Chalk--Rogers therefore cannot rule out this design at level $c$ by one inscribed symmetric convex domain of critical determinant at least one. Neither test lattice avoids $S$ itself. This argument supplies no slab design with a score above the planar optimum.
+\page{18 \quad Every planar lattice fails at the witness design}
+Keep $\ell,A$ from Section 17 but lower the level to $c_0=3.79488$. We show by a compact interval calculation that
+\[
+ \Delta(S_{c_0})>1 .
+\]
+This is strictly stronger than just checking the two test lattices. Use Section 15 coordinates with $a=.654$, $b=.157$. Section 16's sign check for the closed copy $(127/128)\overline K_b$ takes two final rectangles, both strictly negative.
+
+Suppose a lattice of area $D\le1$ avoids $S_{c_0}$. Take a shortest nonzero vector $p$ in the norm with open ball $K_b$, and let $s$ be its norm. Then $127/128<s\le1$ and $s^2\le D$ by rescaling the lattice by $1/s$ and using $\Delta(K_b)=1$. The vector is primitive, so it extends to an oriented basis $p,q$. Both independent sign reversals preserve $g$ by the equal outer lengths, complex conjugation and reversal of the spans. Put $p$ in the first quadrant.
+
+\subt{Two boxes of bases}
+Write $D=s^2+(1-s^2)l$, with $0\le l\le1$. The possible bases, after adding an integer multiple of $p$ to $q$, are covered by
+\[
+\begin{array}{lll}
+\text{side}&p=(s,st f(1)),&q=r p+(0,D/s),\\
+\text{curve}&p=(st,s f(t)),&q=r p+(-D/(s f(t)),0)
+\end{array}
+\qquad 0\le t,r\le1 .
+\]
+Indeed the displayed particular vectors have determinant $D$ against $p$. All other choices with that determinant differ by real multiples of $p$, and the shear can be reduced modulo one.
+
+For each box, test $p$ and finitely many nonzero vectors $i p+j q$. One strict negative resultant anywhere in this list excludes a particular basis. A strict norm less than $s$ also excludes it by shortest-vector choice. The interval program discards a box only when one such test holds throughout, otherwise bisecting a coordinate. It needs no assumption that the finite list is exhaustive for a basis that might survive.
+
+The side tree has 9035 nodes and the curve tree 71483, including internal nodes. Every leaf is excluded. Thus no such lattice exists, giving the strict determinant bound by attainment. The slab case has an extra coordinate and is not covered by these boxes.
+\page{19 \quad The gap in the convex argument}
+\includegraphics[width=\linewidth]{domains.png}
+
+{\small The pale region is $S_c$ in the area-preserving coordinates. In A the dark boundary encloses the parabolic domain of Section 15 for the retuned design at the upper level. The dots are the contacts of the comparison lattice with that domain. In B the segments join $-Q$ to the four representatives in Section 17 at level $3.81$. The midpoint exclusions are certified independently of the drawing.}
+
+\subt{What the example establishes}
+At the Section 17 design, every level $3.79488\le c\le3.81$ satisfies
+\[
+ \sup_{K\subseteq S_c}\Delta(K)\le .999312 < 1 <\Delta(S_c)
+\]
+for origin-symmetric convex domains $K$. Here the upper estimate uses Section 17 and the lower estimate follows from Section 18 by inclusion. In particular this gap occurs at a level above a proven planar benchmark and below the proper-block cap. The test does not determine on which side of one the slab determinant lies.
+
+Use $t=.298\cdot3.81$ in Section 14. Since $B=.298\,S_{3.81}$, replacing $d_3$ by the best convex-subset bound $d_0$ gives a global ceiling no smaller than
+\[
+ 3.81/\sqrt{.999312}>3.8113 .
+\]
+This is a limitation of that upper-bound method. A better global planar design might exist, and this inequality supplies no lower bound on the true slab optimum. The remaining question in Section 14 allows both possibilities.
+
+\subt{Reproduction}
+Run \texttt{sh run.sh}. The revision adds \texttt{cylinder.py}, \texttt{cap\_controls.py}, \texttt{obstruction.py} and \texttt{cover.py}. Bernstein coefficients use midpoint subdivision and outward-rounded ball arithmetic. A separate check used a B\'ezout matrix for the resultant and the parametrization $q=\rho p+D(-p_2,p_1)/|p|^2$ with $|\rho|\le1/2$. Further details are in \texttt{audit.md}. All results are offered for review.
 \end{document}
