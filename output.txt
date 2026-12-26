@@ -1,0 +1,11 @@
+determinant, reduced metric and packing optimization verified
+upper ceiling [4.21687713685712 +/- 4.80e-15]
+planar layout 3.7948 (366, 3297)
+isolated cubics 3297 smallest test value [3.7948363292530 +/- 1.66e-15] at (1, 0)
+13 4 6 1247 [2.74942318911 +/- 4.32e-12]
+29 7 10 1905 [3.35933690915 +/- 2.48e-12]
+43 15 18 2139 [3.26643791569 +/- 1.44e-12]
+59 15 17 2742 [3.44871858431 +/- 1.82e-12]
+83 25 26 2988 [3.53457631638 +/- 9.26e-13]
+19 negative controls rejected
+oblique slab accepted in general mode and rejected by product-basis check

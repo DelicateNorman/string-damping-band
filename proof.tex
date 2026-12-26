@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Two point dampers for a fixed string},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}ACOUSTICS \quad / \quad POINT DAMPING}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\mure}{\operatorname{minRe}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+{\Huge\bfseries\color{ink}Two point dampers for a fixed string\\[2pt]at increasing bandwidth\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{Does the first missed mode cost anything?}
+A taut string carries two equally strong viscous point dampers. Optimize the slowest modal amplitude decay in a frequency band containing $N$ undamped frequencies. Locations and damping strength can change with $N$. A tempting placement rule puts both dampers at nodes of a common harmonic just beyond the band, with the aim of controlling all lower modes.
+
+We compare unrestricted placement with the rule that the first common node index $Q$ satisfies $N<Q\le3N/2$. Write the optimal slowest rates as $D_N$ and $D_N^{\rm grid}$. In the ideal nondimensional model below we obtain
+\[
+ 3.7948 < C_{\rm grid}:=\lim_{N\to\infty}\sqrt N D_N^{\rm grid}
+ \ \le\ C_{\rm all}:=\lim_{N\to\infty}\sqrt N D_N
+ \ \le\ \frac{\pi\sqrt6}{\varphi^{5/4}}<4.21688,
+ \qquad \varphi=\frac{1+\sqrt5}2 .
+\]
+Our open question is whether $C_{\rm grid}=C_{\rm all}$. Every fixed upper ratio between one and two gives the same grid constant. Section 2 gives two variational formulas. Only the unrestricted one allows an extra coordinate for resonance timing.
+\begin{center}
+\includegraphics[width=.98\linewidth]{flow.png}
+\end{center}
+On the right, color gives the reduced decay rate and the curve marks level $3.7948$. Dots are offsets of the planar design of Section 11. The origin is omitted from the test. The plot illustrates the geometry. The proof uses a finite check with a tail estimate.
+
+\page{1 \quad The physical band and its poles}
+Take unit length, unit tension and unit linear density. Write $\ell=(x,y,z)$ for the three successive lengths, with $x+y+z=1$ and $x,y,z\ge1/5$. This fixed separation condition keeps the two attachments and the ends distinct. In each open span use $u_{tt}=u_{ss}$, with spatial coordinate $s$, fixed ends and continuity at $x,1-z$. At each attachment impose
+\[
+ u_s(s+,t)-u_s(s-,t)=\alpha u_t(s,t),\qquad \alpha>0.
+\]
+A pole $\lambda$ means a nonzero mode $e^{\lambda t}f(s)$ satisfying these conditions. The energy derivative is $-\alpha(|u_t(x)|^2+|u_t(1-z)|^2)$, so $\re\lambda\le0$. Zero itself is excluded by the static boundary problem. For a fixed design use
+\[
+ d_N(\ell,\alpha)=\inf\{-\re\lambda:\ |\im\lambda|\le\pi(N+1/2),\ \lambda\text{ a pole}\}.
+\]
+The half-integer cutoff includes entire clusters near $i\pi N$ in the high-bandwidth analysis. Real poles count. We use the infimum of the empty set as $+\infty$ if needed. Our arguments ensure nonempty bands uniformly for all sufficiently large $N$. This measure concerns modal decay, without a bound on transient amplification.
+
+Let $D_N$ be the supremum over these designs. For $D_N^{\rm grid}$ restrict to rational $x,z$ and the least common denominator $Q$ satisfying $N<Q\le 3N/2$. Indeed the $n$th undamped mode $\sin(n\pi s)$ vanishes at both attachments just when $nx,nz$ are integers. A smaller denominator $Q\le N$ forces zero rate.
+
+\subt{Characteristic equation}
+For $\lambda\ne0$ the transfer of $(f,f'/\lambda)$ across a span has diagonal entries $\cosh(\ell_j\lambda)$ and off-diagonal entries $\sinh(\ell_j\lambda)$. The attachment adds $\alpha$ times the first component to the second. Multiplying and applying the boundary conditions gives
+\begin{align*}
+ F(\lambda)={}&\sinh\lambda+
+ \alpha\sum_{a=x,z}\sinh(a\lambda)\sinh((1-a)\lambda)
+ +\alpha^2\prod_{j=1}^3\sinh(\ell_j\lambda)=0 .
+\end{align*}
+The sum counts both attachments even if $x=z$. At zero $F'(0)=1$, an artifact of the chosen transfer vector. There are no other spurious roots. This entire function avoids division at any nonzero resonance.
+
+\page{2 \quad Two limiting optimization problems}
+Set $L=\diag(x,y,z)$ and put
+\[
+ B=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix},\quad
+ H=L^{-1/2}B L^{-1/2},\qquad
+ \xi(u,v)=(u,-u-v,v)^{\mathsf T}.
+\]
+For $A>0$, define a continuous even function of the offsets by
+\[
+ g_{\ell,A}(u,v)=\mure\left(H/A+i\pi\diag(L^{-1}\xi(u,v))\right),
+\]
+where $\mure$ denotes the smallest real part among eigenvalues. Let $p=p(\ell)$ be the smaller of the lowest eigenvalues of the two adjacent principal $2\times2$ blocks of $H$. This is positive and equals the minimum over all proper nonempty principal blocks by interlacing and the diagonal form of the nonadjacent pair. Write $P=p/A$.
+
+\subt{Proposed reduction theorem}
+For a full-rank lattice $\mathcal L$ of covolume one in $\R^3$, define
+\[
+ V(\ell,A,\mathcal L)=
+ \min\left\{P,\ \inf_{\substack{(u,v,t)\in\mathcal L\setminus\{0\}\\ |t|<1}} g_{\ell,A}(u,v)\right\}.
+\]
+For a planar lattice $\Gamma$ of area one define $V_2(\ell,A,\Gamma)$ by the same formula with $(u,v)\in\Gamma\setminus\{0\}$ and no $t$. Then
+\[
+ \boxed{C_{\rm all}=\max_{\ell,A,\mathcal L} V(\ell,A,\mathcal L),\qquad
+ C_{\rm grid}=\max_{\ell,A,\Gamma} V_2(\ell,A,\Gamma).}
+\]
+Both optimize over the same physical length simplex and all $A>0$. In particular $V_2=V(\ell,A,\Gamma\times\Z)$. The open slab $|t|<1$ in this formula is important. A limiting vector on a slab face can be moved strictly outside at arbitrarily small cost, as shown in Section 6.
+
+The minimum real part is nonnegative by the Hermitian part. Equality requires the eigenvector to lie in $\ker H$, spanned by $e=(\sqrt x,\sqrt y,\sqrt z)^{\mathsf T}$. This requires all three detunings to coincide, forcing $u=v=0$ by the weighted sum. Thus $g$ is positive off the origin.
+
+\page{3 \quad Three nearby span resonances}
+Suppose throughout Sections 3--4 that along a sequence of designs
+$\ell_N\to\ell$, $\alpha_N/\sqrt N\to A\in(0,\infty)$. In formulas at finite $N$ use the varying lengths unless a limit is indicated.
+
+Let $n,k_1,k_3$ be integers and put
+\[
+ u_N=\sqrt N(nx-k_1),\quad v_N=\sqrt N(nz-k_3),\quad
+ k_2=n-k_1-k_3 .
+\]
+If $(u_N,v_N)\to(u,v)$, take $\lambda=i\pi n+w/\sqrt N$. The three small phase variables are $(\ell_jw+i\pi\xi_j(u_N,v_N))/\sqrt N$. Uniformly for $w$ in compact subsets of $\C$,
+\[
+ (-1)^n\sqrt N F(\lambda)\ \longrightarrow\
+ a+b+c+A(ab+bc+2ac)+A^2abc
+ = A^2\det(\diag(a,b,c)+B/A),
+\]
+where $(a,b,c)^{\mathsf T}=L{\bf1}w+i\pi\xi(u,v)$ and ${\bf1}$ is the vector of ones. This follows by expanding the hyperbolic sines, using $a+b+c=w$. The zeros of the limiting polynomial are the negatives of the three eigenvalues in Section 2. Each is approached by zeros of the rescaled characteristic by Rouch\'e's theorem, also for multiple roots. If $1\le|n|\le N$, these poles are nonzero and in band for large $N$.
+
+\subt{The exceptional zero cluster}
+For $n=0$, bounded offsets force $k_1=k_3=0$. The limiting polynomial has a simple zero at $w=0$, coming from the one-dimensional kernel of $H$. The exact structural zero already accounts for that zero. Hence any other bounded limiting root in this cluster has decay at least $P$, by interlacing of the second eigenvalue with a principal pair.
+
+\subt{Scaling}
+Two other limits will be useful. If $\alpha_N/\sqrt N\to0$, the same expansion at bounded offsets gives just $w$. If $\alpha_N/\sqrt N\to\infty$, use $\lambda=w/\alpha_N$ near zero instead. Then $\alpha_N F(\lambda)$ tends to $\det(wL+B)$, with two nonzero negative roots counted with multiplicity. This gives a real-part cost of order $1/\alpha_N$, so excessive damping also limits performance.
+
+\page{4 \quad Isolated and paired resonances}
+We must control poles away from triple coincidences. Write
+$S_j=\sinh(\ell_j\lambda)$, $C_j=\cosh(\ell_j\lambda)$ and $b_j=C_j/S_j$. The characteristic equation obeys the meromorphic identity
+\[
+ F/(S_1 S_2 S_3)=1+\sum_{j<k} b_j b_k+\alpha(b_1+2b_2+b_3)+\alpha^2.
+\]
+All products below are understood after cancellation at a zero of a small $S_j$.
+
+Take a real center frequency $\Omega_N$. After subselection the indices with bounded $\sqrt N\operatorname{dist}(\ell_j\Omega_N,\pi\Z)$ form a set $I$. For $j\in I$ let $k_j$ be the nearest integer to $\ell_j\Omega_N/\pi$ and assume $\sqrt N(\ell_j\Omega_N-\pi k_j)\to d_j$. All other scaled distances can be assumed to tend to infinity. In the variable $\lambda=i\Omega_N+w/\sqrt N$, on bounded $w$ sets we have
+\[
+ S_j\sqrt N/C_j\to \ell_j w+i d_j\quad(j\in I),
+ \qquad b_j/\sqrt N\to0\quad(j\notin I).
+\]
+For $|I|\le2$ multiply the displayed meromorphic identity by $N^{-1}\prod_{j\in I}(\sqrt N S_j/C_j)$, obtaining the locally uniform analytic limit
+\[
+ A^2\det\left(\diag_{j\in I}(\ell_jw+i d_j)+ B_{II}/A\right).
+\]
+Each two-index principal minor of $B$ is one. The empty determinant is one. Hence there is no bounded root in the empty case, and every bounded root in a proper cluster has scaled decay at least $P$ in the limit, by the Hermitian part.
+
+\subt{Exhaustion}
+For any sequence of poles with bounded $\sqrt N(-\re\lambda)$, take $\Omega_N=\im\lambda$. If all three distances are bounded, then $\Omega_N=\pi n+O(N^{-1/2})$ with $n=\sum k_j$, necessarily $|n|\le N$ in band. This is Section 3. Otherwise the preceding calculation applies. Conversely the zeros of the nonempty proper cluster polynomials are approached by true roots, provided we exclude the structural zero and keep away from the band edge when applying this converse.
+\page{5 \quad A cap from nearby pairs}
+We show that each adjacent pair gives an upper bound on any limiting scaled rate, even if some pair resonances are also close to a third. Fix indices $i,j$ of that pair and let $k$ be the remaining index. With $M=\lfloor N^{2/3}\rfloor$, the pigeonhole principle gives integers $1\le m\le M$ and $n$ with $|m\ell_j/\ell_i-n|\le1/M$. Put $\Omega_N=\pi m/\ell_i$. This center has the first two detunings tending to zero after multiplication by $\sqrt N$, and $\Omega_N=O(N^{2/3})$.
+
+Pass to a subsequence on which $\sqrt N\operatorname{dist}(\ell_k\Omega_N,\pi\Z)$ has a limit in $[0,\infty]$.
+\begin{itemize}
+\item If it tends to infinity, Section 4 gives poles whose limiting scaled decay is the smaller eigenvalue of $H_{II}/A$ with $I=\{i,j\}$.
+\item If it tends to zero, we have a positive-frequency triple resonance with vanishing scaled offsets. Section 3 gives scaled decay tending to zero.
+\item Otherwise multiply the center by $\lfloor N^{1/12}\rfloor$. The pair detunings still vanish, the remaining scaled distance diverges without wrapping, and the new center stays $o(N)$. The first case applies.
+\end{itemize}
+Thus $\limsup\sqrt N\,d_N\le P$ along sequences with the limits assumed in Section 3. Subselection is harmless by starting on a subsequence approaching the limsup.
+
+\subt{Compactness of the damping scale}
+For arbitrary lengths there are always bounded triple offsets with $1\le n\le N$. Partition the unit square into $\lfloor\sqrt N\rfloor^2$ equal small squares and compare the $N+1$ points $j(x,z)$ modulo one for $0\le j\le N$. Two lie in one square. Their index difference gives the claim. If $\alpha_N/\sqrt N\to0$, Section 3 yields scaled rates tending to zero. The same holds if the ratio tends to infinity.
+
+Consequently the scaled suprema are bounded for all sufficiently large $N$. Otherwise take a sequence with diverging scaled rates and extract convergent lengths and extended damping ratios. The preceding cases and the pair cap give a contradiction. A positive lower bound is supplied in Sections 7 and 11. Along asymptotically optimal sequences, the damping ratio must therefore stay in a compact subinterval of $(0,\infty)$.
+
+\page{6 \quad Slab limits and realizability}
+The offsets and the relative harmonic index form the lattice
+\[
+ \mathcal L_N=\{(\sqrt N(nx-k_1),\sqrt N(nz-k_3), n/N):
+                    k_1,k_3,n\in\Z\}.
+\]
+It has covolume one. Lattice convergence here means convergence of suitable bases. In particular every fixed lattice vector has approximating vectors, and every bounded sequence of vectors has limits along subsequences, nonzero for nonzero vectors if the lattices converge.
+
+Suppose the scaled rates stay bounded below by a positive constant. No subsequence can have a shortest nonzero lattice vector tending to zero. Indeed when $n=0$ the shortest possible nonzero length is $\sqrt N$, and otherwise Section 3 would give a pole with scaled decay tending to zero. By Mahler compactness we can pass to limits $\mathcal L_N\to\mathcal L$, $\ell_N\to\ell$, $\alpha_N/\sqrt N\to A\in(0,\infty)$. Every fixed nonzero vector with $|t|<1$ gives true in-band roots by Section 3. Together with Section 5 this gives
+\[
+ \limsup \sqrt N d_N(\ell_N,\alpha_N)\le V(\ell,A,\mathcal L).
+\]
+Conversely for any such convergent data, exhaustion in Sections 3--4 gives a liminf bound from below by the same formula with $|t|\le1$. Indeed a bounded scaled decay sequence comes from a proper cluster, the structural cluster, or bounded offsets giving a nonzero limiting vector in the closed slab.
+
+\subt{Every target can be approached}
+Use Theorem 4 of Marklof [4], in dimension three. In row-lattice notation the expanding matrix in that theorem is $\diag(e^{-s},e^{-s},e^{2s})$. Apply the continuous dual-lattice map, take $s=\tfrac12\log N$, and use its upper triangular shear parameter $(-x,-z)$ modulo one. The resulting lattice is precisely $\mathcal L_N$. Duality preserves Haar probability. For any open set of allowed positions of positive area, take the normalized area measure there. Every open lattice neighborhood then receives positive probability for all sufficiently large $N$ by testing a nonnegative continuous function supported inside it. Nested neighborhoods give sequences converging to any prescribed lengths and lattice for all large $N$, including limiting lengths on the simplex boundary.
+
+\page{7 \quad The difference between the design classes}
+For the unrestricted lower bound replace a prescribed target lattice by
+$\diag(r^{-1/2},r^{-1/2},r)\mathcal L$, acting on column vectors, with $r>1$. Change $A$ to $\sqrt r\,A$. The closed slab now samples only vectors of the original open slab. Both their scores and the pair cap scale by $1/\sqrt r$. Section 6 gives
+$\liminf\sqrt N D_N\ge V(\ell,A,\mathcal L)/\sqrt r$. Let $r\downarrow1$.
+
+\subt{Common denominator upper bound}
+Allow any fixed denominator ceiling $\rho N$, $1<\rho<2$. On a convergent sequence as in Section 6, a grid design has a primitive vertical lattice vector $(0,0,Q/N)$ tending to $(0,0,r)$ with $1\le r\le\rho$. Primitivity persists because its integer coordinates in converging bases are bounded and can be fixed along a subsequence. Extend the primitive vector to a basis. Horizontal projection gives a planar lattice $\Gamma'$ of area $1/r$. Every projected point has a lift with $|t|\le r/2<1$. Thus, with $\Gamma=\sqrt r\,\Gamma'$,
+\[
+ V(\ell,A,\mathcal L)\le V_2(\ell,A/\sqrt r,\Gamma)/\sqrt r .
+\]
+This proves the desired upper bound by planar optimization.
+
+\subt{Common denominator lower bound}
+Fix $1<r<\rho$ and target the product lattice $r^{-1/2}\Gamma\times r\Z$ with damping ratio $\sqrt r\,A$. First take interior limiting lengths and use Section 6 to approximate this target. A vector tending to $(0,0,r)$ has index $n_N\sim rN$ and horizontal error $o(1)$. Change the two positions $x,z$ to $k_1/n_N,k_3/n_N$ given by this vector. The changes are $o(N^{-3/2})$. They shear the lattice by adding $o(1)$ times its last coordinate to the first two, preserving the limiting lattice. The approximating vector is primitive for large $N$ by convergence of bases, so the least denominator is exactly $n_N$. The closed slab samples only the horizontal plane in the limit. The resulting liminf is at least $V_2(\ell,A,\Gamma)/\sqrt r$.
+
+Boundary lengths follow by interior approximation. Indeed bounded offset sets contain only finitely many planar points, and Section 8 gives uniform control of unbounded offsets. Let $r\downarrow1$. The argument also permits taking a diagonal sequence with $Q/N\to1$ from above.
+
+\page{8 \quad Controlling the tails}
+Let $D=H/A$, $d_j=\pi \xi_j/\ell_j$ and $M=D+i\diag(d_j)$. Suppose $M$ has an eigenvalue $s+i\tau$ with $0\le s\le r_0<P$. Choose $j$ maximizing $|d_j-\tau|$, which is at least half the range of the $d_j$. Split off coordinate $j$, and let $b$ be the off-diagonal column linking it to the other two. The Schur complement on the remaining coordinates has Hermitian part, after subtracting $s+i\tau$,
+\[
+ D_{\widehat j,\widehat j}-sI-
+       \frac{D_{jj}-s}{(D_{jj}-s)^2+(d_j-\tau)^2}bb^{\mathsf T}.
+\]
+Here $D_{jj}\ge P>r_0$ and $D_{\widehat j,\widehat j}\ge PI$. This matrix is positive definite, contradicting singularity, if
+\[
+ |d_j-\tau|^2 > \frac{\max_i D_{ii}}{P-r_0}
+                 (D_{12}^2+D_{23}^2).
+\]
+The weighted mean of the detunings is zero. Thus as $|(u,v)|\to\infty$ their range tends to infinity and the liminf of $g$ is at least $P$, also for converging lengths and positive damping ratios. This justifies the approximation in Section 7.
+
+\subt{Existence of limiting optimizers}
+For fixed planar lattice or the product with $\Z$, the tail bound and positivity off zero give strictly positive score. This supplies the positive lower bound needed in Section 5. The convergence argument there and in Sections 6--7 applied to nearly optimal finite designs yields a maximizing limiting lattice in the unrestricted class. For the grid class the limiting projection and rescaling in Section 7 attain the planar supremum, since $r\ge1$ and the supremum is positive. This proves the two maxima and the existence of the two limits in Section 2.
+
+For a fixed rational candidate, the displayed bound also yields a finite test. Given $r_0$, verify a rational $P'$ strictly between $r_0$ and $P$ using positivity of shifted principal blocks. Choose an integer $T$ strictly above the square root of the right hand side with $P'$ in place of $P$. It suffices to test offsets with $\operatorname{range}(L^{-1}\xi)<2T/3$ since $\pi>3$. This implies $|u|<2Tx/3$ and $|v|<2Tz/3$.
+\page{9 \quad An exclusion ellipse}
+Suppose $V>0$ and take $0<t<A V$. In particular $t<p$. Write
+\[
+ J=\begin{pmatrix}x(1-x)&-xz\\-xz&z(1-z)\end{pmatrix},\qquad
+ U=\begin{pmatrix}1&0\\-1&-1\\0&1\end{pmatrix},\qquad W=L^{-1/2}U.
+\]
+Then $H=WW^{\mathsf T}$, $J=(W^{\mathsf T}W)^{-1}$, and $H$ on $e^\perp$ is at least $pI$ by interlacing. We show that every tested horizontal offset $r=(u,v)^{\mathsf T}$ obeys
+\[
+ (\pi A)^2\, r^{\mathsf T}(I-tJ)^{-1}r\ \ge\ t .
+\]
+In the splitting along $e$ and $e^\perp$, the matrix $H+i\pi A\diag(L^{-1}Ur)$ has first diagonal entry zero and off-diagonal vector $i f$, where $f=\pi A W r$. Write $C$ for its lower block. For $|\zeta|\le t$, $C-\zeta$ has Hermitian part at least $H|_{e^\perp}-tI>0$. Factoring out square roots of the latter gives the bound
+\[
+ |f^{\mathsf T}(C-\zeta)^{-1}f|
+ \le f^{\mathsf T}(H|_{e^\perp}-tI)^{-1}f
+ =(\pi A)^2 r^{\mathsf T}(I-tJ)^{-1}r .
+\]
+Indeed a matrix with Hermitian part at least the identity has inverse norm at most one. If the right side were less than $t$, Rouch\'e on $|\zeta|=t$ would give a zero of $-\zeta+f^{\mathsf T}(C-\zeta)^{-1}f$ in the disk. That would imply a tested eigenvalue with real part less than $t$, impossible after multiplying the score by $A$.
+
+\subt{Area constraint}
+Let $E_t$ be the open ellipse excluded by this inequality. Its area is
+\[
+ |E_t|=\frac{t\sqrt{\det(I-tJ)}}{\pi A^2}.
+\]
+Among lattice points whose third coordinates belong to one half-open unit interval, every pair of distinct projections has difference outside $E_t$. Coincident projections are impossible since the difference would also be tested. Transforming $E_t$ to a unit disk therefore gives a planar set of mutual distances at least one.
+
+\page{10 \quad Packing and a uniform numerical ceiling}
+The transformed three-dimensional lattice has density $|E_t|/\pi$. Count its points in a cube of integer side $M$ by slicing into $M$ half-open layers of height one. Each projected layer has at most $2(M+1)^2/\sqrt3$ points in the square. Indeed repeating the square at period $M+1$ preserves distance at least one, and the planar packing bound gives density at most $2/\sqrt3$. To recall the bound, use the periodic Voronoi tiling, whose mean number of sides is at most six by Euler's formula and minimum vertex degree three. Each $k$-gon containing the centered radius-$1/2$ disk has area at least $k\tan(\pi/k)/4$ by moving sides in to tangency and applying Jensen's inequality to consecutive normal angles. The bound is decreasing and convex in $k$, giving mean area at least $\sqrt3/2$.
+
+The three-dimensional count divided by $M^3$ tends to the lattice density by bounded fundamental cells. Thus $|E_t|\le2\pi/\sqrt3$. Sending $t\uparrow A V$ gives
+\[
+ V^2\le\frac{2\pi^2}{\sqrt3}
+ \frac{p}{\sqrt{\det(I-pJ)}} .
+\]
+Here $t/\sqrt{\det(I-tJ)}$ increases on the relevant interval. Positivity at $p$ also follows from the estimates below.
+
+\subt{Eliminating the lengths}
+For fixed $y$, let $a=\max(x,z)$. The inverse of the least adjacent-block eigenvalue is
+\[
+ \frac1p=\frac{2a+y+\sqrt{4a^2+y^2}}2 .
+\]
+This follows by the characteristic equation and monotonicity in $a$. Thus $p$ is largest at equal outer lengths. For fixed $t$ in this range,
+\[
+ \det(I-tJ)=1-ty(1-y)-(2t-t^2y)xz
+\]
+is smallest there as well, since $p<2$. At equality of outer lengths put $h=1/p=(1+\sqrt{(1-y)^2+y^2})/2$. Then
+\[
+ \frac{\det(I-pJ)}{p^2}
+ =(h-(1-y)/2)(h-y(1-y)/2)
+ =(h-(1-y)/2)h^2 .
+\]
+Both factors are positive. In particular the endpoint determinant used above cannot vanish.
+
+\page{11 \quad Evaluating both bounds}
+Set $s=(y+\sqrt{y^2+(1-y)^2})/(1-y)>1$. The last expression in Section 10 becomes
+\[
+ \frac{s^4(1+s)^2}{(s^2+2s-1)^3}.
+\]
+Its logarithmic derivative is $4(s^2-s-1)/(s(s+1)(s^2+2s-1))$, so its minimum is $\varphi^5/27$ at $s=\varphi$. This proves the stated upper bound $\pi\sqrt6/\varphi^{5/4}$. The length elimination is tight for the ellipse estimate at equal thirds. The ellipse by itself need not be the entire forbidden set for the cubic test.
+
+\subt{A verified planar design}
+For the lower bound take exactly
+\[
+ x=z=0.33865,\qquad y=0.32270,\qquad A=0.29601,\qquad a=0.65662 .
+\]
+The planar lattice consists of
+\[
+ (u,v)=\left(a(i+j/2)+\frac{j}{2a},-a(i+j/2)+\frac{j}{2a}\right),
+ \qquad (i,j)\in\Z^2 .
+\]
+The area is one. For target $r_0=3.7948$ the tail test of Section 8 permits $T=366$. The finite search is restricted by
+\[
+ \operatorname{range}(u/x,-(u+v)/y,v/z)<244 .
+\]
+Up to sign, there are 3,297 nonzero points. The following are two ways to certify the strict inequality at all these points.
+\begin{enumerate}
+\item The checker \texttt{check.py} forms the complex cubic $\det(wI+M-r_0I)$ with $M$ from Section 8. Multiply by the polynomial with conjugated coefficients and use the real Routh--Hurwitz criterion. All first-column entries of the Routh array are positive, with no zero pivot. Interval arithmetic is used throughout the sign tests.
+\item The script \texttt{roots.py} builds the limiting cubic from Section 3 directly. It encloses its three roots at each point. The least tested decay is between $3.79483632$ and $3.79483634$, at $(i,j)=(1,0)$ up to sign. The tail proof only needs to exclude values at or below $3.7948$.
+\end{enumerate}
+The tail estimate gives a strictly positive uniform margin above the target outside a sufficiently large compact set, by the liminf bound of Section 8. Together with the finite checks, this gives $C_{\rm grid}>3.7948$.
+
+\page{12 \quad Checking an actual finite string}
+Suppose $x=a/Q$, $y=b/Q$, $z=c/Q$, where $a,b,c$ are positive integers summing to $Q$ with $\gcd(a,c,Q)=1$. Put $Z=e^{2\lambda/Q}$ and $w_j=Z^j-1$. After multiplication by $8e^\lambda$, the exact characteristic equation becomes
+\[
+ 4w_Q+2\alpha(w_a w_{b+c}+w_c w_{a+b})+\alpha^2 w_a w_b w_c=0 .
+\]
+For $Q=N+1$ the root $Z=1$ gives only the structural zero and frequencies outside the band. Every other nonzero root has a representative with $|\im\lambda|\le\pi Q/2$, in band. Thus $d_N$ is $-Q/2$ times the logarithm of the largest modulus among those roots. A zero of the polynomial at $Z=0$ cannot represent a finite pole and must be omitted.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$Q$ & $a$ & $c$ & $\alpha$ & $\sqrt{Q-1}\, d_{Q-1}$\\\midrule
+13&4&6&1.247&2.74942319\\
+29&7&10&1.905&3.35933691\\
+43&15&18&2.139&3.26643792\\
+59&15&17&2.742&3.44871858\\
+83&25&26&2.988&3.53457632\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are individual finite designs, with values rounded to eight decimals. The script \texttt{exact.py} uses integer polynomial arithmetic for rational damping, and verifies the polynomial also by forward and backward traveling waves. Root enclosures give the displayed decay rates. No finite-size optimality is claimed.
+
+\subt{A remaining obstruction}
+For any level below the pair cap the forbidden offsets are bounded. The planar projection of each unit layer of a general limiting lattice must avoid them as differences. If only the exclusion ellipse mattered, the plane packing comparison would be very useful. The actual offsets also include long narrow regions of near-pair resonance. A general layer need not be a planar lattice. We do not know whether it can avoid these regions more efficiently than every planar lattice after optimizing lengths and damping. This is the distinction between the two physical design rules.
+\page{13 \quad Sources and scope}
+\begin{enumerate}
+\item J.\ Tamba\v ca and N.\ Truhar,
+\href{https://arxiv.org/abs/2606.17748v2}{Optimal placement and tuning of pointwise dampers for vibrating strings via a Lyapunov framework}. See Section 1 and Figure 1 for a fixed string with two grounded dampers. This is the main physical motivation. The paper optimizes integrated objectives via a discretized system.
+\item N.\ Truhar and K.\ Veseli\'c,
+\href{https://arxiv.org/abs/2505.15640v1}{Damping optimization of discrete mechanical systems -- rod/string model}. See the placement and tuning problem in discrete rod and string models.
+\item F.\ Hassine,
+\href{https://arxiv.org/abs/1812.05922v1}{Remark on the pointwise stabilization of an elastic string equation}. See Section 1 and Theorem 1.1 for the role of arithmetic conditions in the decay of an elastic string with an interior stabilizer.
+\item J.\ Marklof,
+\href{https://arxiv.org/abs/0902.3557v2}{The asymptotic distribution of Frobenius numbers}. We use the equidistribution statement in Theorem 4, with matrix conventions from Eq.\ (2.1). This is the external input for realizing target lattices.
+\end{enumerate}
+
+We have not located the question comparing these two design rules or its answer in these sources. The analytic results here are submitted for independent review. The high-bandwidth model assumes ideal point forces, no distributed loss, no bending rigidity and no bound on the dashpot coefficients. Changing the frequency window, fixing a design through all bandwidths, or introducing a physical limit on the damping coefficient changes the optimization.
+
+\subt{Verification and credit}
+The public archive includes a verifier for rational, determinant-one three-dimensional trial lattices and a separate planar benchmark. A single slab candidate cannot disprove equality unless accompanied by a smaller rigorous upper bound on the entire planar class. No enumeration of all candidate lattices is asserted. The universal upper bound and both limit arguments need mathematical review.
+
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers. OpenAI Codex (gpt-6.3-astra high) assisted with the research, derivation, software, checks, visualization and manuscript. See the archive for the reproducibility record and licenses.
+\end{document}
